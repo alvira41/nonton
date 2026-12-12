@@ -30,7 +30,16 @@ export default async function MovieDetailPage({ params }: { params: Promise<{ sl
         {m.backdrop_url && (
           <img src={m.backdrop_url} alt="" className="h-64 w-full object-cover sm:h-80" />
         )}
-        <div className="grid gap-8 p-6 md:grid-cols-[240px_1fr] md:p-10">
+        <div className="grid gap-6 p-4 sm:gap-8 sm:p-6 md:grid-cols-[240px_1fr] md:p-10">
+          <div className="mx-auto w-48 overflow-hidden rounded-2xl bg-violet-950/50 ring-1 ring-white/10 sm:w-60 md:mx-0">
+            {m.poster_url ? (
+              <img src={m.poster_url} alt={m.title} className="w-full" />
+            ) : (
+              <div className="grid aspect-[2/3] place-items-center text-violet-300/40">No poster</div>
+            )}
+          </div>
+          <div>
+            <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl md:text-5xl">{m.title}</h1>
             {m.tagline && <p className="mt-2 text-violet-200/80">{m.tagline}</p>}
             <div className="mt-4 flex flex-wrap items-center gap-2 text-xs text-violet-200/80 sm:gap-3 sm:text-sm">
               <span className="flex items-center gap-1 font-bold text-amber-300">

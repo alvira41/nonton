@@ -4,8 +4,6 @@ import { deleteMovie } from '@/lib/actions/admin'
 import { glass } from '@/lib/ui'
 import type { Genre, Movie } from '@/lib/types'
 
-export const dynamic = 'force-dynamic'
-
 type MovieRow = Movie & { genre_ids: number[] }
 
 export default async function AdminMoviesPage() {
