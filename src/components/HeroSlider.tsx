@@ -30,15 +30,15 @@ export default function HeroSlider({ slides }: { slides: HeroSlide[] }) {
 
   if (slides.length === 0) {
     return (
-      <section className="mx-auto max-w-7xl px-6 pb-4 pt-36">
-        <h1 className="text-5xl font-extrabold tracking-tight">Selamat datang</h1>
+      <section className="mx-auto max-w-7xl px-4 pb-4 pt-28 sm:px-6 sm:pt-36">
+        <h1 className="text-3xl font-extrabold tracking-tight sm:text-5xl">Selamat datang</h1>
         <p className="mt-3 text-violet-200/70">Belum ada film. Tambahkan lewat halaman admin.</p>
       </section>
     )
   }
 
   return (
-    <section className="relative h-[88vh] min-h-[560px] w-full overflow-hidden">
+    <section className="relative h-[70vh] min-h-[420px] w-full overflow-hidden sm:h-[88vh] sm:min-h-[560px]">
       {slides.map((s, idx) => (
         <div
           key={s.id}
@@ -53,10 +53,10 @@ export default function HeroSlider({ slides }: { slides: HeroSlide[] }) {
           <div className="absolute inset-0 bg-gradient-to-r from-[#0a0614] via-[#0a0614]/65 to-transparent" />
           <div className="absolute inset-0 bg-gradient-to-t from-[#0a0614] via-transparent to-[#0a0614]/50" />
 
-          <div className="relative mx-auto flex h-full max-w-7xl items-center px-6 pt-16">
+          <div className="relative mx-auto flex h-full max-w-7xl items-center px-4 pt-20 sm:px-6 sm:pt-16">
             <div className="max-w-xl">
-              {s.duration && <p className="text-sm text-violet-200/80">Durasi: {s.duration}</p>}
-              <div className="mt-2 flex flex-wrap items-center gap-3 text-sm">
+              {s.duration && <p className="text-xs text-violet-200/80 sm:text-sm">Durasi: {s.duration}</p>}
+              <div className="mt-2 flex flex-wrap items-center gap-2 text-xs sm:gap-3 sm:text-sm">
                 <span className="flex items-center gap-1 font-bold text-amber-300">
                   <IconStar className="h-4 w-4" />
                   {s.ratingCount > 0 ? s.rating.toFixed(1) : 'Baru'}
@@ -65,13 +65,13 @@ export default function HeroSlider({ slides }: { slides: HeroSlide[] }) {
                   <span className="text-violet-200/70">{s.genres.join(' | ')}</span>
                 )}
               </div>
-              <h1 className="mt-3 text-5xl font-extrabold leading-tight tracking-tight sm:text-6xl">
+              <h1 className="mt-2 text-3xl font-extrabold leading-tight tracking-tight sm:mt-3 sm:text-5xl lg:text-6xl">
                 {s.title}
               </h1>
-              <p className="mt-4 line-clamp-3 text-sm leading-relaxed text-violet-100/80 sm:text-base">
+              <p className="mt-3 line-clamp-2 text-sm leading-relaxed text-violet-100/80 sm:mt-4 sm:line-clamp-3 sm:text-base">
                 {s.description}
               </p>
-              <div className="mt-7 flex flex-wrap gap-3">
+              <div className="mt-5 flex flex-wrap gap-2 sm:mt-7 sm:gap-3">
                 <Link href={`/watch/${s.slug}`} className={btnPrimary}>
                   <IconPlay className="h-4 w-4" /> TONTON
                 </Link>
