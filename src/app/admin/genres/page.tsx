@@ -4,6 +4,7 @@ import { addGenre, deleteGenre } from '@/lib/actions/admin'
 import { btnPrimary, glass, inputCls } from '@/lib/ui'
 import type { Genre } from '@/lib/types'
 
+export const instant = false
 
 export default async function AdminGenresPage() {
   const supabase = await createClient()

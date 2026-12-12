@@ -1,3 +1,4 @@
+
 import Link from 'next/link'
 import { createClient } from '@/lib/supabase/server'
 import { getUser } from '@/lib/supabase/auth'
@@ -15,7 +16,13 @@ type Params = { tab?: string; genre?: string; sort?: string; min?: string }
 
 const NONE = '00000000-0000-0000-0000-000000000000'
 
-export default async function HomePage({ searchParams }: { searchParams: Promise<Params> }) {
+export const instant = false
+
+export default async function HomePage({
+  searchParams,
+}: {
+  searchParams: Promise<Params>
+}) {
   const sp = await searchParams
   const tab = ['popular', 'top', 'new'].includes(sp.tab ?? '') ? sp.tab! : 'popular'
   const sort = ['latest', 'year', 'az'].includes(sp.sort ?? '') ? sp.sort! : 'latest'
@@ -59,6 +66,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
       : sort === 'year'
         ? catalog.order('release_year', { ascending: false, nullsFirst: false })
         : catalog.order('created_at', { ascending: false })
+
   const { data: catalogData } = await catalog.limit(24)
 
   const saved = new Set((listRes?.data ?? []).map((r) => r.movie_id as string))
