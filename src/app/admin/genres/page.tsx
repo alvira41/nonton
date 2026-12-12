@@ -3,6 +3,8 @@ import { addGenre, deleteGenre } from '@/lib/actions/admin'
 import { btnPrimary, glass, inputCls } from '@/lib/ui'
 import type { Genre } from '@/lib/types'
 
+export const dynamic = 'force-dynamic'
+
 export default async function AdminGenresPage() {
   const supabase = await createClient()
   const { data } = await supabase.from('genres').select('id,name,slug').order('name')

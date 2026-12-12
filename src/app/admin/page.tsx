@@ -1,6 +1,8 @@
 import { createClient } from '@/lib/supabase/server'
 import { glass } from '@/lib/ui'
 
+export const dynamic = 'force-dynamic'
+
 export default async function AdminPage() {
   const supabase = await createClient()
   const count = (table: string) =>
